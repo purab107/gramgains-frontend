@@ -210,7 +210,11 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 tickFormatter={(val) => `${val}`}
               />
               <ChartTooltip
-                cursor={false}
+                cursor={{
+                  className: 'fill-black/[0.05] dark:fill-white/[0.08]',
+                  radius: 8,
+                  fill: 'rgba(255, 255, 255, 0.08)',
+                }}
                 content={
                   <ChartTooltipContent
                     indicator="dot"
@@ -239,6 +243,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
               <Bar
                 dataKey="lunch"
@@ -248,6 +253,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
               <Bar
                 dataKey="dinner"
@@ -257,6 +263,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
               <Bar
                 dataKey="snack"
@@ -267,6 +274,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
             </BarChart>
           </ChartContainer>
