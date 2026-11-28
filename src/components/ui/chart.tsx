@@ -153,11 +153,11 @@ const ChartTooltipContent = React.forwardRef<HTMLDivElement, ChartTooltipContent
           : itemConfig?.label;
 
       if (labelFormatter) {
-        return <div className={cn('font-medium', labelClassName)}>{labelFormatter(value, payload)}</div>;
+        return <div className={cn('font-semibold text-foreground border-b border-border/60 pb-1 mb-0.5', labelClassName)}>{labelFormatter(value, payload)}</div>;
       }
 
       if (!value) return null;
-      return <div className={cn('font-medium', labelClassName)}>{value}</div>;
+      return <div className={cn('font-semibold text-foreground border-b border-border/60 pb-1 mb-0.5', labelClassName)}>{value}</div>;
     }, [label, labelFormatter, payload, hideLabel, labelClassName, config, labelKey]);
 
     if (!active || !payload.length) return null;
@@ -168,7 +168,7 @@ const ChartTooltipContent = React.forwardRef<HTMLDivElement, ChartTooltipContent
       <div
         ref={ref}
         className={cn(
-          'grid min-w-[8rem] items-start gap-1.5 rounded-xl border border-border/80 bg-white/95 dark:bg-[#0B100F]/95 backdrop-blur-md px-3 py-2 text-xs shadow-2xl',
+          'grid min-w-[8.5rem] items-start gap-1.5 rounded-xl border border-border bg-white dark:bg-[#101716] px-3 py-2.5 text-xs shadow-2xl opacity-100',
           className
         )}
       >
