@@ -723,7 +723,7 @@ export const AnalyticsAdvancedModeModal: React.FC<AnalyticsAdvancedModeModalProp
                   content={
                     <ChartTooltipContent
                       indicator="dot"
-                      className="bg-card/95 border-border shadow-2xl backdrop-blur-md"
+                      className="bg-white/95 dark:bg-[#0B100F]/95 border-border/80 shadow-2xl backdrop-blur-md"
                       labelFormatter={(_, payload) => {
                         const item = payload?.[0]?.payload;
                         return item?.periodLabel || item?.displayDate || item?.date;
