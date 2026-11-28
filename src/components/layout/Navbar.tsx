@@ -6,12 +6,15 @@ import {
   Calendar, 
   Bell, 
   Scale, 
-  UserX 
+  UserX,
+  PanelLeft
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { UserNav } from '@/components/auth/UserNav';
 import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { useSidebar } from './SidebarContext';
 import { useIsGuest } from '@/lib/guest-session';
 import { getLocalDateString, formatHeaderDate } from '@/lib/date-utils';
 
@@ -42,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const pathname = usePathname();
   const isGuest = useIsGuest();
+  const { isOpen, toggleSidebar } = useSidebar();
 
   const fullName = userProfile?.name || 'Purab';
   const firstName = fullName.split(' ')[0] || 'Purab';
@@ -81,6 +85,26 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center md:hidden">
           <BrandLogo size="sm" showWordmark href="/" priority />
         </div>
+
+        {/* Sidebar Open Toggle Button (Desktop when collapsed) */}
+        {!isOpen && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleSidebar}
+                className="hidden md:flex h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg shrink-0 transition-colors"
+                aria-label="Open sidebar"
+              >
+                <PanelLeft className="w-5 h-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              <p>Open sidebar <span className="text-muted-foreground ml-1 text-[10px]">Ctrl+Shift+S</span></p>
+            </TooltipContent>
+          </Tooltip>
+        )}
 
         {/* Main Header Title & Subtitle for Desktop */}
         <div className="hidden md:block">
