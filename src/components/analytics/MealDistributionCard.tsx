@@ -182,7 +182,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
         <div className="w-full flex-1 min-h-[260px] pt-1">
           <ChartContainer
             config={chartConfig}
-            className="w-full h-[260px] sm:h-[280px] aspect-auto [&_.recharts-bar-rectangle]:transition-all [&_.recharts-bar-rectangle]:duration-500 [&_.recharts-bar-rectangle]:ease-in-out"
+            className="w-full h-[260px] sm:h-[280px] aspect-auto [&_.recharts-tooltip-wrapper]:!z-50 [&_.recharts-bar-rectangle]:transition-all [&_.recharts-bar-rectangle]:duration-500 [&_.recharts-bar-rectangle]:ease-in-out"
           >
             <BarChart
               data={chartData}
