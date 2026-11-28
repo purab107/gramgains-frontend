@@ -723,7 +723,7 @@ export const AnalyticsAdvancedModeModal: React.FC<AnalyticsAdvancedModeModalProp
                   content={
                     <ChartTooltipContent
                       indicator="dot"
-                      className="bg-white/95 dark:bg-[#0B100F]/95 border-border/80 shadow-2xl backdrop-blur-md"
+                      className="bg-white dark:bg-[#101716] border-border shadow-2xl"
                       labelFormatter={(_, payload) => {
                         const item = payload?.[0]?.payload;
                         return item?.periodLabel || item?.displayDate || item?.date;
@@ -740,7 +740,7 @@ export const AnalyticsAdvancedModeModal: React.FC<AnalyticsAdvancedModeModalProp
 
                         return (
                           <div className="flex items-center justify-between gap-4 w-full">
-                            <span className="text-muted-foreground text-xs">{label}:</span>
+                            <span className="text-slate-600 dark:text-slate-300 text-xs font-medium">{label}:</span>
                             <span className="font-bold text-foreground font-mono text-xs">
                               {val !== null ? `${val}${unit}` : '—'}
                             </span>
