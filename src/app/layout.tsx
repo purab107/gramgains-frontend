@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { SessionProvider } from '@/components/providers/SessionProvider';
 import { DevSkipProvider } from '@/components/dev-skip';
+import { SidebarProvider } from '@/components/layout/SidebarContext';
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans',display:'swap'});
 
@@ -40,7 +41,9 @@ export default function RootLayout({
         >
           <SessionProvider>
             <DevSkipProvider>
-              {children}
+              <SidebarProvider>
+                {children}
+              </SidebarProvider>
             </DevSkipProvider>
           </SessionProvider>
         </ThemeProvider>

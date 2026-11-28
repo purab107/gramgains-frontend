@@ -10,12 +10,17 @@ import {
   LogOut,
   UserX,
   BarChart3,
-  User
+  User,
+  PanelLeft
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { signOut } from '@/lib/auth-client';
 import { useIsGuest, endGuestSession } from '@/lib/guest-session';
 import { BottomTabBar } from './BottomTabBar';
+import { useSidebar } from './SidebarContext';
+import { cn } from '@/lib/utils';
 
 interface SidebarProps {
   userProfile?: {
@@ -29,6 +34,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ userProfile }) => {
   const pathname = usePathname();
   const router = useRouter();
   const isGuest = useIsGuest();
+  const { isOpen, toggleSidebar } = useSidebar();
 
   const handleSignOut = async () => {
     try {
@@ -74,12 +80,34 @@ export const Sidebar: React.FC<SidebarProps> = ({ userProfile }) => {
 
   return (
     <>
-      <aside className="w-64 bg-card border-r border-border flex flex-col justify-between h-screen sticky top-0 shrink-0 overflow-hidden hidden md:flex z-30 text-foreground">
-        <div className="flex flex-col flex-1 min-h-0">
-          {/* Brand Header */}
-          <div className="p-6 shrink-0">
-            <BrandLogo size="md" showWordmark showSubtitle href="/" priority />
-          </div>
+      <aside
+        className={cn(
+          "bg-card border-border flex flex-col justify-between h-screen sticky top-0 shrink-0 overflow-hidden hidden md:flex z-30 text-foreground transition-[width,border-color] duration-200 ease-in-out",
+          isOpen ? "w-64 border-r" : "w-0 border-r-0 pointer-events-none"
+        )}
+      >
+        <div className="w-64 flex flex-col justify-between h-full shrink-0">
+          <div className="flex flex-col flex-1 min-h-0">
+            {/* Brand Header */}
+            <div className="p-6 shrink-0 flex items-center justify-between gap-2">
+              <BrandLogo size="md" showWordmark showSubtitle href="/" priority />
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={toggleSidebar}
+                    className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg shrink-0 transition-colors"
+                    aria-label="Close sidebar"
+                  >
+                    <PanelLeft className="w-4 h-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="right">
+                  <p>Close sidebar <span className="text-muted-foreground ml-1 text-[10px]">Ctrl+Shift+S</span></p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
 
           {/* Main Navigation Items */}
           <nav className="px-3.5 space-y-1.5 flex-1">
@@ -123,6 +151,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ userProfile }) => {
               <span>Logout</span>
             </button>
           )}
+        </div>
         </div>
       </aside>
 
