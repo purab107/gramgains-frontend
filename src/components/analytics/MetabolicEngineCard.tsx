@@ -39,7 +39,7 @@ export const MetabolicEngineCard: React.FC<MetabolicEngineCardProps> = ({
   const validPercent = Math.min(100, Math.round((confidence.validFoodDays / 28) * 100));
 
   return (
-    <div className={`bg-card border border-border rounded-3xl p-5 shadow-sm flex flex-col justify-between space-y-4 ${className}`}>
+    <div className={`bg-card border border-border rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4 ${className}`}>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -88,52 +88,52 @@ export const MetabolicEngineCard: React.FC<MetabolicEngineCardProps> = ({
       </div>
 
       {/* 3 Metric Cards in One Equal-Sized Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {/* Card 1: Formula Baseline Estimate */}
-        <div className="p-3.5 rounded-2xl bg-muted/20 border border-border flex flex-col justify-between">
+        <div className="p-2.5 sm:p-3.5 rounded-2xl bg-muted/20 border border-border flex flex-col justify-between">
           <div>
-            <span className="text-[11px] text-muted-foreground block mb-0.5">Formula Estimate</span>
-            <div className="flex items-baseline gap-1">
-              <span className="text-xl font-bold text-muted-foreground">
+            <span className="text-[10px] sm:text-[11px] text-muted-foreground block mb-0.5 leading-tight">Formula Estimate</span>
+            <div className="flex items-baseline gap-0.5 sm:gap-1 flex-wrap">
+              <span className="text-base sm:text-xl font-bold text-muted-foreground">
                 {Math.round(expenditure.formulaBaselineTdee)}
               </span>
-              <span className="text-xs text-muted-foreground">kcal</span>
+              <span className="text-[10px] sm:text-xs text-muted-foreground">kcal</span>
             </div>
           </div>
-          <span className="text-[10px] text-muted-foreground block mt-1">Mifflin-St Jeor prior</span>
+          <span className="text-[9px] sm:text-[10px] text-muted-foreground block mt-1 leading-tight">Mifflin-St Jeor prior</span>
         </div>
 
         {/* Card 2: Observed Real TDEE */}
-        <div className="p-3.5 rounded-2xl bg-muted/20 border border-border flex flex-col justify-between">
+        <div className="p-2.5 sm:p-3.5 rounded-2xl bg-muted/20 border border-border flex flex-col justify-between">
           <div>
-            <span className="text-[11px] text-muted-foreground block mb-0.5">Observed Real TDEE</span>
-            <div className="flex items-baseline gap-1">
-              <span className="text-xl font-bold text-foreground">
+            <span className="text-[10px] sm:text-[11px] text-muted-foreground block mb-0.5 leading-tight">Observed Real TDEE</span>
+            <div className="flex items-baseline gap-0.5 sm:gap-1 flex-wrap">
+              <span className="text-base sm:text-xl font-bold text-foreground">
                 {expenditure.observedTdee ? Math.round(expenditure.observedTdee) : '—'}
               </span>
-              <span className="text-xs text-foreground">kcal</span>
+              <span className="text-[10px] sm:text-xs text-foreground">kcal</span>
             </div>
           </div>
-          <span className="text-[10px] text-muted-foreground block mt-1">Solved from scale &amp; intake</span>
+          <span className="text-[9px] sm:text-[10px] text-muted-foreground block mt-1 leading-tight">Solved from scale &amp; intake</span>
         </div>
 
         {/* Card 3: Active Target Intake Highlight */}
-        <div className="p-3.5 rounded-2xl bg-primary/10 border border-primary/20 flex flex-col justify-between">
+        <div className="p-2.5 sm:p-3.5 rounded-2xl bg-primary/10 border border-primary/20 flex flex-col justify-between">
           <div>
-            <span className="text-[11px] font-bold text-primary block mb-0.5">Active Target Intake</span>
-            <div className="flex items-baseline gap-1 flex-wrap">
-              <span className="text-xl font-black text-foreground">
+            <span className="text-[10px] sm:text-[11px] font-bold text-primary block mb-0.5 leading-tight">Active Target Intake</span>
+            <div className="flex items-baseline gap-0.5 sm:gap-1 flex-wrap">
+              <span className="text-base sm:text-xl font-black text-foreground">
                 {Math.round(targets.recommendedCalories)}
               </span>
-              <span className="text-xs text-foreground font-semibold">kcal</span>
+              <span className="text-[10px] sm:text-xs text-foreground font-semibold">kcal</span>
               {targets.adjustmentKcal !== 0 && (
-                <span className={`text-[11px] font-bold ${targets.adjustmentKcal > 0 ? 'text-emerald-500' : 'text-amber-500'}`}>
+                <span className={`text-[9px] sm:text-[11px] font-bold ${targets.adjustmentKcal > 0 ? 'text-emerald-500' : 'text-amber-500'}`}>
                   {targets.adjustmentKcal > 0 ? `+${targets.adjustmentKcal}` : targets.adjustmentKcal} kcal
                 </span>
               )}
             </div>
           </div>
-          <span className="text-[10px] text-primary/80 font-medium block mt-1">
+          <span className="text-[9px] sm:text-[10px] text-primary/80 font-medium block mt-1 leading-tight">
             Anti-whiplash stabilized
           </span>
         </div>
