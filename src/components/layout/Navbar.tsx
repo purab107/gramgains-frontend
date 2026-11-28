@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { 
   Calendar, 
   Bell, 
   Scale, 
-  UserX 
+  UserX,
+  X 
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { UserNav } from '@/components/auth/UserNav';
@@ -40,8 +41,28 @@ export const Navbar: React.FC<NavbarProps> = ({
   subtitle,
 }) => {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const notificationRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const isGuest = useIsGuest();
+
+  // Close notifications on click outside or Escape
+  useEffect(() => {
+    if (!notificationsOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (notificationRef.current && !notificationRef.current.contains(e.target as Node)) {
+        setNotificationsOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNotificationsOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [notificationsOpen]);
 
   const fullName = userProfile?.name || 'Purab';
   const firstName = fullName.split(' ')[0] || 'Purab';
@@ -137,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="h-7 w-[1px] bg-border mx-0.5 hidden sm:block" />
 
         {/* Notification Bell with Indicator Badge & Popover */}
-        <div className="relative">
+        <div className="relative" ref={notificationRef}>
           <button
             type="button"
             onClick={() => setNotificationsOpen(!notificationsOpen)}
@@ -155,30 +176,47 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
 
+          {/* Mobile Backdrop Overlay */}
+          {notificationsOpen && (
+            <div
+              className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 sm:hidden animate-in fade-in duration-150"
+              onClick={() => setNotificationsOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+
           {/* Notifications Dropdown Card */}
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-card border border-border rounded-2xl shadow-xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 text-foreground">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Notifications</h4>
+            <div className="fixed inset-x-4 top-16 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 z-50 bg-card/95 backdrop-blur-md border border-border/80 rounded-2xl shadow-xl p-4 animate-in fade-in zoom-in-95 duration-150 text-foreground">
+              <div className="flex items-center justify-between pb-3 border-b border-border/60">
+                <div className="flex items-center gap-2">
+                  <h4 className="text-sm font-semibold text-foreground">Notifications</h4>
+                  {hasPendingWeight && (
+                    <span className="px-2 py-0.5 text-[10px] font-medium bg-amber-500/15 text-amber-500 rounded-full">
+                      Action required
+                    </span>
+                  )}
+                </div>
                 <button
                   onClick={() => setNotificationsOpen(false)}
-                  className="text-xs text-muted-foreground hover:text-foreground"
+                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+                  aria-label="Close notifications"
                 >
-                  Close
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="py-2 space-y-2">
+              <div className="py-2.5">
                 {hasPendingWeight ? (
-                  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex flex-col gap-2">
-                    <div className="flex items-start gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 flex flex-col gap-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0 mt-0.5">
                         <Scale className="w-4 h-4" />
                       </div>
-                      <div>
-                        <p className="text-xs font-bold text-foreground">Today&apos;s Weigh-In Pending</p>
-                        <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
-                          You haven&apos;t logged your scale reading today. Consistent tracking keeps your adaptive TDEE calibrated.
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-semibold text-foreground">Today&apos;s Weigh-In</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                          Log your scale reading to keep your adaptive expenditure and macro targets calibrated.
                         </p>
                       </div>
                     </div>
@@ -188,15 +226,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setNotificationsOpen(false);
                         onOpenWeightModal?.();
                       }}
-                      className="w-full h-8 text-xs font-semibold gap-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white"
+                      className="w-full h-8 text-xs font-medium gap-1.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground transition-all shadow-sm"
                     >
                       <Scale className="w-3.5 h-3.5" />
                       <span>Log Today&apos;s Weight</span>
                     </Button>
                   </div>
                 ) : (
-                  <div className="py-4 text-center text-xs text-muted-foreground">
-                    All caught up! No pending notifications.
+                  <div className="py-5 flex flex-col items-center justify-center text-center gap-1.5">
+                    <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground mb-1">
+                      <Bell className="w-4 h-4" />
+                    </div>
+                    <p className="text-xs font-medium text-foreground">All caught up</p>
+                    <p className="text-[11px] text-muted-foreground">No pending notifications right now.</p>
                   </div>
                 )}
               </div>
