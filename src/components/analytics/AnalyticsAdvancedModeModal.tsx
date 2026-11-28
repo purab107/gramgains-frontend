@@ -669,7 +669,7 @@ export const AnalyticsAdvancedModeModal: React.FC<AnalyticsAdvancedModeModalProp
           <div className="w-full h-[360px] sm:h-[400px]">
             <ChartContainer
               config={chartConfig}
-              className="w-full h-[360px] sm:h-[400px] aspect-auto [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-wrapper]:will-change-transform [&_.recharts-surface]:will-change-transform [&_.recharts-curve]:will-change-transform [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500 [&_path]:will-change-transform"
+              className="w-full h-[360px] sm:h-[400px] aspect-auto [&_.recharts-tooltip-wrapper]:!z-50 [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500"
             >
               <ComposedChart
                 data={processedData}
