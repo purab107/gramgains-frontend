@@ -287,7 +287,7 @@ export const MetabolicTdeeHistoryChart: React.FC<MetabolicTdeeHistoryChartProps>
                   content={
                     <ChartTooltipContent
                       indicator="dot"
-                      className="bg-card/95 border-border shadow-xl backdrop-blur-md"
+                      className="bg-white/95 dark:bg-[#0B100F]/95 border-border/80 shadow-2xl backdrop-blur-md"
                       labelFormatter={(value, payload) => {
                         const item = payload?.[0]?.payload;
                         return item?.date || value;

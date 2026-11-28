@@ -214,7 +214,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 content={
                   <ChartTooltipContent
                     indicator="dot"
-                    className="bg-card/95 border-border shadow-xl backdrop-blur-md"
+                    className="bg-white/95 dark:bg-[#0B100F]/95 border-border/80 shadow-2xl backdrop-blur-md"
                     formatter={(val, name) => {
                       const label = chartConfig[name as keyof typeof chartConfig]?.label || name;
                       return (
