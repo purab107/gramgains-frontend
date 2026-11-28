@@ -70,7 +70,7 @@ const ChartContainer = React.forwardRef<
         data-chart={chartId}
         ref={ref}
         className={cn(
-          'flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border/50 [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none',
+          'flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border/50 [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none [&_.recharts-tooltip-wrapper]:!z-50',
           className
         )}
         {...props}
@@ -87,7 +87,15 @@ ChartContainer.displayName = 'Chart';
 
 // ─── Tooltip ─────────────────────────────────────────────────────────────────
 
-const ChartTooltip = RechartsPrimitive.Tooltip;
+const ChartTooltip = ({
+  wrapperStyle,
+  ...props
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip>) => (
+  <RechartsPrimitive.Tooltip
+    wrapperStyle={{ zIndex: 50, pointerEvents: 'none', ...wrapperStyle }}
+    {...props}
+  />
+);
 
 // Minimal payload type compatible with Recharts internal shape
 type TooltipPayloadItem = {

@@ -246,7 +246,7 @@ export const WeightTrendChart: React.FC<WeightTrendChartProps> = ({
           <div className="w-full h-[185px] sm:h-[210px]">
             <ChartContainer 
               config={chartConfig} 
-              className="w-full h-[185px] sm:h-[210px] aspect-auto [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-wrapper]:will-change-transform [&_.recharts-surface]:will-change-transform [&_.recharts-curve]:will-change-transform [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500 [&_path]:will-change-transform"
+              className="w-full h-[185px] sm:h-[210px] aspect-auto [&_.recharts-tooltip-wrapper]:!z-50 [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500"
             >
               <ComposedChart
                 data={chartData}
