@@ -287,7 +287,7 @@ export const MetabolicTdeeHistoryChart: React.FC<MetabolicTdeeHistoryChartProps>
                   content={
                     <ChartTooltipContent
                       indicator="dot"
-                      className="bg-white/95 dark:bg-[#0B100F]/95 border-border/80 shadow-2xl backdrop-blur-md"
+                      className="bg-white dark:bg-[#101716] border-border shadow-2xl"
                       labelFormatter={(value, payload) => {
                         const item = payload?.[0]?.payload;
                         return item?.date || value;
@@ -301,7 +301,7 @@ export const MetabolicTdeeHistoryChart: React.FC<MetabolicTdeeHistoryChartProps>
                             : name;
                         return (
                           <div className="flex items-center justify-between gap-3 w-full">
-                            <span className="text-muted-foreground text-xs">{label}:</span>
+                            <span className="text-slate-600 dark:text-slate-300 text-xs font-medium">{label}:</span>
                             <span className="font-bold text-foreground font-mono text-xs">
                               {Array.isArray(val) ? `${val[0]} – ${val[1]} kcal` : `${val} kcal`}
                             </span>
