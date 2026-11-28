@@ -90,7 +90,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ userProfile }) => {
           <div className="flex flex-col flex-1 min-h-0">
             {/* Brand Header */}
             <div className="p-6 shrink-0 flex items-center justify-between gap-2">
-              <BrandLogo size="md" showWordmark showSubtitle href="/" priority />
+              <BrandLogo size="md" showWordmark href="/" priority />
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
