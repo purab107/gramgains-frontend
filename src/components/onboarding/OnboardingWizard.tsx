@@ -31,7 +31,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
   const [showHelpModal, setShowHelpModal] = useState(false);
 
   // Form State
-  const [name, setName] = useState(initialProfile?.name || '');
+  const [name, setName] = useState('');
   const [gender, setGender] = useState<'MALE' | 'FEMALE'>(initialProfile?.gender || 'MALE');
   const [age, setAge] = useState(initialProfile?.age || 24);
   const [heightCm, setHeightCm] = useState(initialProfile?.heightCm || 178);
