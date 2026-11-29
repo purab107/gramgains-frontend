@@ -5,12 +5,11 @@ import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface OnboardingHeaderProps {
   onOpenHelp: () => void;
-  onSaveAndExit: () => void;
+  onSaveAndExit?: () => void;
 }
 
 export const OnboardingHeader: React.FC<OnboardingHeaderProps> = ({
   onOpenHelp,
-  onSaveAndExit,
 }) => {
   return (
     <header className="w-full px-5 sm:px-16 lg:px-24 py-2.5 sm:py-5 flex items-center justify-between shrink-0 z-10">
@@ -23,13 +22,6 @@ export const OnboardingHeader: React.FC<OnboardingHeaderProps> = ({
           className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-zinc-800 bg-[#0E1513] text-xs sm:text-sm font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-all active:scale-95"
         >
           Questions?
-        </button>
-        <button
-          type="button"
-          onClick={onSaveAndExit}
-          className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-zinc-800 bg-[#0E1513] text-xs sm:text-sm font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-all active:scale-95"
-        >
-          Save & exit
         </button>
       </div>
     </header>

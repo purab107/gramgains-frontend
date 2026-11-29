@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Beef, Wheat, Droplets, Leaf, ShieldCheck } from 'lucide-react';
+import { Beef, Wheat, Droplets, ShieldCheck } from 'lucide-react';
 import { slideVariants, slideDown } from './onboardingAnimations';
 import { CalorieLeadUpSchedule } from '@/utils/calorieTransition';
 
@@ -57,7 +57,6 @@ export const OnboardingNutritionPlanStep: React.FC<OnboardingNutritionPlanStepPr
   const activeFat = Math.max(rawFat, minFat);
   const remainingCals = activeCalories - activeProtein * 4 - activeFat * 9;
   const activeCarbs = Math.round(Math.max(0, remainingCals) / 4);
-  const activeFiber = Math.min(38, Math.max(20, Math.round((activeCalories / 1000) * 14)));
 
   const currentCalNum = currentCalories ? parseFloat(currentCalories) : null;
   const calShift = currentCalNum ? Math.round(activeCalories - currentCalNum) : null;
@@ -296,7 +295,7 @@ export const OnboardingNutritionPlanStep: React.FC<OnboardingNutritionPlanStepPr
             <span className="text-[10px] text-zinc-500 lowercase">scales as calories advance</span>
           )}
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {/* Protein */}
           <div className="rounded-xl sm:rounded-2xl bg-[#0E1513] p-2.5 sm:p-3.5 text-center flex flex-col items-center justify-center">
             <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg sm:rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-1">
@@ -327,17 +326,6 @@ export const OnboardingNutritionPlanStep: React.FC<OnboardingNutritionPlanStepPr
             <div className="text-[11px] sm:text-xs font-bold tracking-wider text-amber-400">FAT</div>
             <div className="text-base sm:text-lg font-bold font-mono text-white mt-0.5">
               {activeFat}g
-            </div>
-          </div>
-
-          {/* Fiber */}
-          <div className="rounded-xl sm:rounded-2xl bg-[#0E1513] p-2.5 sm:p-3.5 text-center flex flex-col items-center justify-center">
-            <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg sm:rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-1">
-              <Leaf className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            </div>
-            <div className="text-[11px] sm:text-xs font-bold tracking-wider text-emerald-400">FIBER</div>
-            <div className="text-base sm:text-lg font-bold font-mono text-white mt-0.5">
-              {activeFiber}g
             </div>
           </div>
         </div>
