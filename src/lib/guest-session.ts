@@ -41,6 +41,9 @@ export function endGuestSession(): void {
     sessionStorage.removeItem(GUEST_SESSION_KEY);
     sessionStorage.removeItem(GUEST_LOGS_KEY);
     sessionStorage.removeItem(GUEST_WATER_KEY);
+    localStorage.removeItem(GUEST_SESSION_KEY);
+    localStorage.removeItem(GUEST_LOGS_KEY);
+    localStorage.removeItem(GUEST_WATER_KEY);
     window.dispatchEvent(new Event('gramgains-guest-change'));
   } catch (e) {
     console.error('Failed to end guest session:', e);

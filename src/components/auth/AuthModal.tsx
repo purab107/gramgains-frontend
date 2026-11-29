@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { signIn, signUp } from '@/lib/auth-client';
 import { Mail, Lock, Eye, EyeOff, X, Loader2, AlertCircle } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import { endGuestSession } from '@/lib/guest-session';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -39,6 +40,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'login', onSuccess }:
           setIsLoading(false);
           return;
         }
+        endGuestSession();
         if (typeof window !== 'undefined') {
           window.location.href = '/?onboarding=true';
           return;
@@ -53,6 +55,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'login', onSuccess }:
           setIsLoading(false);
           return;
         }
+        endGuestSession();
       }
 
       setIsLoading(false);
