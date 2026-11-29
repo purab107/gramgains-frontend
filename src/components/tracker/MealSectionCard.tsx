@@ -17,7 +17,7 @@ import {
   Clock 
 } from 'lucide-react';
 import { MACRO_COLORS } from '@/lib/constants';
-import { formatPortionString } from '@/lib/portion-calculator';
+import { formatPortionString, resolveMealLogDisplayQuantity } from '@/lib/portion-calculator';
 
 export type MealTypeKey = 'BREAKFAST' | 'LUNCH' | 'SNACK' | 'DINNER';
 
@@ -157,9 +157,10 @@ export function MealSectionCard({
               const isDeleting = deletingId === item.id;
               const rawUnit = item.displayUnit || item.unitLabel || '';
               const isGram = !rawUnit || rawUnit.toLowerCase() === 'g' || rawUnit.toLowerCase() === 'grams';
+              const quantity = resolveMealLogDisplayQuantity(item);
               const displayServing = isGram
                 ? `${Math.round(item.weightGrams)}g`
-                : `${formatPortionString(item.displayQuantity || 1, rawUnit)} (${Math.round(item.weightGrams)}g)`;
+                : `${formatPortionString(quantity, rawUnit)} (${Math.round(item.weightGrams)}g)`;
 
               return (
                 <div
