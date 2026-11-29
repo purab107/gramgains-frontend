@@ -12,6 +12,7 @@ export interface BrandLogoProps {
   subtitle?: string;
   className?: string;
   imageClassName?: string;
+  wordmarkClassName?: string;
   priority?: boolean;
   href?: string;
 }
@@ -32,6 +33,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   subtitle = 'Macro & Calorie Tracker',
   className,
   imageClassName,
+  wordmarkClassName,
   priority = false,
   href,
 }) => {
@@ -61,7 +63,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <span
             className={cn(
               'font-bold tracking-tight text-foreground',
-              pixelSize >= 48 ? 'text-2xl' : pixelSize >= 36 ? 'text-lg' : 'text-base'
+              pixelSize >= 48 ? 'text-2xl' : pixelSize >= 36 ? 'text-lg' : 'text-base',
+              wordmarkClassName
             )}
           >
             GramGains
