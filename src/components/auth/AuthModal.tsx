@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { signIn, signUp } from '@/lib/auth-client';
-import { Mail, Lock, Eye, EyeOff, X, Loader2, Sparkles, AlertCircle } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, X, Loader2, AlertCircle } from 'lucide-react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -76,8 +77,8 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'login', onSuccess }:
 
         {/* Header */}
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-            <Sparkles className="h-6 w-6" />
+          <div className="mx-auto mb-3 flex items-center justify-center">
+            <BrandLogo size="lg" priority />
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
             {mode === 'login' ? 'Welcome back' : 'Create an account'}
