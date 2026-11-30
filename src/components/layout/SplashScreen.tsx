@@ -34,9 +34,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground transition-opacity duration-500 ease-out ${
-        fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
-      }`}
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground transition-opacity duration-500 ease-out ${fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
     >
       <div className="flex flex-col items-center">
         {/* Brand Icon */}
