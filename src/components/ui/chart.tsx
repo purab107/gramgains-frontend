@@ -70,7 +70,7 @@ const ChartContainer = React.forwardRef<
         data-chart={chartId}
         ref={ref}
         className={cn(
-          'flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border/50 [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none',
+          'flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border/50 [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none [&_.recharts-tooltip-wrapper]:!z-50 [&_.recharts-tooltip-cursor]:fill-black/[0.05] [&_.recharts-tooltip-cursor]:dark:fill-white/[0.08]',
           className
         )}
         {...props}
@@ -87,7 +87,15 @@ ChartContainer.displayName = 'Chart';
 
 // ─── Tooltip ─────────────────────────────────────────────────────────────────
 
-const ChartTooltip = RechartsPrimitive.Tooltip;
+const ChartTooltip = ({
+  wrapperStyle,
+  ...props
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip>) => (
+  <RechartsPrimitive.Tooltip
+    wrapperStyle={{ zIndex: 50, pointerEvents: 'none', ...wrapperStyle }}
+    {...props}
+  />
+);
 
 // Minimal payload type compatible with Recharts internal shape
 type TooltipPayloadItem = {
@@ -153,11 +161,11 @@ const ChartTooltipContent = React.forwardRef<HTMLDivElement, ChartTooltipContent
           : itemConfig?.label;
 
       if (labelFormatter) {
-        return <div className={cn('font-medium', labelClassName)}>{labelFormatter(value, payload)}</div>;
+        return <div className={cn('font-semibold text-foreground border-b border-border/60 pb-1 mb-0.5', labelClassName)}>{labelFormatter(value, payload)}</div>;
       }
 
       if (!value) return null;
-      return <div className={cn('font-medium', labelClassName)}>{value}</div>;
+      return <div className={cn('font-semibold text-foreground border-b border-border/60 pb-1 mb-0.5', labelClassName)}>{value}</div>;
     }, [label, labelFormatter, payload, hideLabel, labelClassName, config, labelKey]);
 
     if (!active || !payload.length) return null;
@@ -168,7 +176,7 @@ const ChartTooltipContent = React.forwardRef<HTMLDivElement, ChartTooltipContent
       <div
         ref={ref}
         className={cn(
-          'grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl',
+          'grid min-w-[8.5rem] items-start gap-1.5 rounded-xl border border-border bg-white dark:bg-[#101716] px-3 py-2.5 text-xs shadow-2xl opacity-100',
           className
         )}
       >

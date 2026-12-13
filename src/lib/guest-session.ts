@@ -41,6 +41,9 @@ export function endGuestSession(): void {
     sessionStorage.removeItem(GUEST_SESSION_KEY);
     sessionStorage.removeItem(GUEST_LOGS_KEY);
     sessionStorage.removeItem(GUEST_WATER_KEY);
+    localStorage.removeItem(GUEST_SESSION_KEY);
+    localStorage.removeItem(GUEST_LOGS_KEY);
+    localStorage.removeItem(GUEST_WATER_KEY);
     window.dispatchEvent(new Event('gramgains-guest-change'));
   } catch (e) {
     console.error('Failed to end guest session:', e);
@@ -169,6 +172,8 @@ export class GuestStorageService {
     servings?: number;
     customWeightGrams?: number;
     unitLabel?: string;
+    displayQuantity?: number | null;
+    displayUnit?: string;
   }): Promise<MealLogItem> {
     let food = foodCache.get(payload.foodId);
     if (!food) {
@@ -219,7 +224,9 @@ export class GuestStorageService {
       food: fallbackFood,
       servings,
       weightGrams,
-      unitLabel: payload.unitLabel || null,
+      unitLabel: payload.unitLabel || payload.displayUnit || null,
+      displayQuantity: payload.displayQuantity !== undefined ? payload.displayQuantity : null,
+      displayUnit: payload.displayUnit || payload.unitLabel || null,
       calories,
       protein,
       carbohydrates,

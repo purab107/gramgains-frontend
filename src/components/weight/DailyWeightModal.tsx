@@ -38,20 +38,19 @@ export const DailyWeightModal: React.FC<DailyWeightModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
-    // Fetch the user's current profile weight whenever the modal opens
+    if (initialWeight !== undefined && initialWeight > 0) {
+      setWeight(initialWeight);
+      return;
+    }
+
+    // Fetch the user's current profile weight whenever the modal opens if initialWeight was not supplied
     ApiService.getProfile()
       .then((profile) => {
         if (profile?.weightKg && profile.weightKg > 0) {
           setWeight(profile.weightKg);
-        } else if (initialWeight !== undefined && initialWeight > 0) {
-          setWeight(initialWeight);
         }
       })
-      .catch(() => {
-        if (initialWeight !== undefined && initialWeight > 0) {
-          setWeight(initialWeight);
-        }
-      });
+      .catch(() => {});
   }, [isOpen, initialWeight]);
 
   if (!isOpen) return null;

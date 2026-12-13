@@ -246,7 +246,7 @@ export const WeightTrendChart: React.FC<WeightTrendChartProps> = ({
           <div className="w-full h-[185px] sm:h-[210px]">
             <ChartContainer 
               config={chartConfig} 
-              className="w-full h-[185px] sm:h-[210px] aspect-auto [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-wrapper]:will-change-transform [&_.recharts-surface]:will-change-transform [&_.recharts-curve]:will-change-transform [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500 [&_path]:will-change-transform"
+              className="w-full h-[185px] sm:h-[210px] aspect-auto [&_.recharts-tooltip-wrapper]:!z-50 [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500"
             >
               <ComposedChart
                 data={chartData}
@@ -289,7 +289,7 @@ export const WeightTrendChart: React.FC<WeightTrendChartProps> = ({
                   content={
                     <ChartTooltipContent
                       indicator="dot"
-                      className="bg-card/95 border-border shadow-xl backdrop-blur-md"
+                      className="bg-white dark:bg-[#101716] border-border shadow-2xl"
                       labelFormatter={(value, payload) => {
                         const item = payload?.[0]?.payload;
                         return item?.date || value;
@@ -303,7 +303,7 @@ export const WeightTrendChart: React.FC<WeightTrendChartProps> = ({
                             : name;
                         return (
                           <div className="flex items-center justify-between gap-3 w-full">
-                            <span className="text-muted-foreground text-xs">{label}:</span>
+                            <span className="text-slate-600 dark:text-slate-300 text-xs font-medium">{label}:</span>
                             <span className="font-bold text-foreground font-mono text-xs">
                               {val !== null ? `${val} kg` : '—'}
                             </span>

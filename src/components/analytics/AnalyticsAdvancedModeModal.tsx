@@ -669,7 +669,7 @@ export const AnalyticsAdvancedModeModal: React.FC<AnalyticsAdvancedModeModalProp
           <div className="w-full h-[360px] sm:h-[400px]">
             <ChartContainer
               config={chartConfig}
-              className="w-full h-[360px] sm:h-[400px] aspect-auto [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-wrapper]:will-change-transform [&_.recharts-surface]:will-change-transform [&_.recharts-curve]:will-change-transform [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500 [&_path]:will-change-transform"
+              className="w-full h-[360px] sm:h-[400px] aspect-auto [&_.recharts-tooltip-wrapper]:!z-50 [&_.recharts-wrapper]:[transform:translateZ(0)] [&_.recharts-curve]:transition-all [&_.recharts-curve]:duration-500"
             >
               <ComposedChart
                 data={processedData}
@@ -723,7 +723,7 @@ export const AnalyticsAdvancedModeModal: React.FC<AnalyticsAdvancedModeModalProp
                   content={
                     <ChartTooltipContent
                       indicator="dot"
-                      className="bg-card/95 border-border shadow-2xl backdrop-blur-md"
+                      className="bg-white dark:bg-[#101716] border-border shadow-2xl"
                       labelFormatter={(_, payload) => {
                         const item = payload?.[0]?.payload;
                         return item?.periodLabel || item?.displayDate || item?.date;
@@ -740,7 +740,7 @@ export const AnalyticsAdvancedModeModal: React.FC<AnalyticsAdvancedModeModalProp
 
                         return (
                           <div className="flex items-center justify-between gap-4 w-full">
-                            <span className="text-muted-foreground text-xs">{label}:</span>
+                            <span className="text-slate-600 dark:text-slate-300 text-xs font-medium">{label}:</span>
                             <span className="font-bold text-foreground font-mono text-xs">
                               {val !== null ? `${val}${unit}` : '—'}
                             </span>

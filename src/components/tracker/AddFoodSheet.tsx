@@ -193,6 +193,15 @@ export function AddFoodSheet({
       qty = editingLog.displayQuantity;
     } else if (unit === 'g' || unit === 'grams' || !unit) {
       qty = editingLog.weightGrams;
+    } else if (matchedServing && matchedServing.weightGrams > 0 && editingLog.weightGrams > 0) {
+      qty = Math.round((editingLog.weightGrams / matchedServing.weightGrams) * 10) / 10;
+    } else if (
+      selectedFood?.servingWeight &&
+      selectedFood.servingWeight > 0 &&
+      editingLog.weightGrams > 0 &&
+      (selectedFood.servingUnit || '').toLowerCase() === cleanUnit
+    ) {
+      qty = Math.round((editingLog.weightGrams / selectedFood.servingWeight) * 10) / 10;
     } else if (typeof editingLog.servings === 'number' && editingLog.servings > 0) {
       qty = editingLog.servings;
     }

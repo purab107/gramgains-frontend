@@ -5,6 +5,7 @@ import { MealLogItem, ApiService } from '@/services/api';
 import { Trash2, Plus, Pencil, Sunrise, Sun, Moon, Sunset } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { MACRO_COLORS } from '@/lib/constants';
+import { formatPortionString, resolveMealLogDisplayQuantity } from '@/lib/portion-calculator';
 
 interface DailyTimelineProps {
   logs: MealLogItem[];
@@ -100,21 +101,29 @@ export const DailyTimeline: React.FC<DailyTimelineProps> = ({ logs, onLogDeleted
                 </div>
               ) : (
                 <div className="flex flex-col gap-2">
-                  {mealLogs.map((log) => (
-                    <div
-                      key={log.id}
-                      className="flex flex-col gap-2 p-2.5 sm:p-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/80 hover:border-primary/40 transition-colors shadow-2xs"
-                    >
-                      {/* Top Row: Food Name & Weight on left, Calories & Delete on right */}
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <span className="font-bold text-xs sm:text-sm text-foreground block truncate">
-                            {log.food.name}
-                          </span>
-                          <div className="text-[11px] text-muted-foreground mt-0.5">
-                            {Math.round(log.weightGrams)}g · {log.servings} serving{log.servings !== 1 ? 's' : ''}
+                  {mealLogs.map((log) => {
+                    const rawUnit = log.displayUnit || log.unitLabel || '';
+                    const isGram = !rawUnit || rawUnit.toLowerCase() === 'g' || rawUnit.toLowerCase() === 'grams';
+                    const quantity = resolveMealLogDisplayQuantity(log);
+                    const displayServing = isGram
+                      ? `${Math.round(log.weightGrams)}g`
+                      : `${formatPortionString(quantity, rawUnit)} (${Math.round(log.weightGrams)}g)`;
+
+                    return (
+                      <div
+                        key={log.id}
+                        className="flex flex-col gap-2 p-2.5 sm:p-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/80 hover:border-primary/40 transition-colors shadow-2xs"
+                      >
+                        {/* Top Row: Food Name & Weight on left, Calories & Delete on right */}
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0 flex-1">
+                            <span className="font-bold text-xs sm:text-sm text-foreground block truncate">
+                              {log.food.name}
+                            </span>
+                            <div className="text-[11px] text-muted-foreground mt-0.5">
+                              {displayServing} · {log.servings} serving{log.servings !== 1 ? 's' : ''}
+                            </div>
                           </div>
-                        </div>
 
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="font-bold font-mono text-xs text-foreground bg-background px-2 py-0.5 rounded-lg border border-border/70 shadow-2xs">
@@ -176,7 +185,8 @@ export const DailyTimeline: React.FC<DailyTimelineProps> = ({ logs, onLogDeleted
                         </span>
                       </div>
                     </div>
-                  ))}
+                  );
+                })}
                 </div>
               )}
             </CardContent>

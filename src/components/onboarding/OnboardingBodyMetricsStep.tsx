@@ -6,6 +6,77 @@ import { Ruler, ChevronDown, ChevronUp } from 'lucide-react';
 import { slideVariants, slideDown } from './onboardingAnimations';
 import { OnboardingStepper } from './OnboardingStepper';
 
+// Convert cm to feet & inches display text
+function cmToFeetInches(cm: number): { feet: number; inches: number; text: string } {
+  const totalInches = Math.round(cm / 2.54);
+  const feet = Math.floor(totalInches / 12);
+  const inches = totalInches % 12;
+  return {
+    feet,
+    inches,
+    text: `${feet}'${inches}"`,
+  };
+}
+
+// Convert feet and inches to cm
+function feetInchesToCm(feet: number, inches: number): number {
+  const totalInches = feet * 12 + inches;
+  return Math.round(totalInches * 2.54);
+}
+
+// Parse free-form feet/inches string e.g. "5'11", "5'11\"", "5 11", "5.11", "6'1", "180"
+function parseFeetInchesInput(input: string): number | null {
+  if (!input || !input.trim()) return null;
+  const clean = input.trim().toLowerCase().replace(/"/g, '');
+
+  // Case 1: 5'11 or 5' 11 or 5ft 11
+  let match = clean.match(/^(\d+)['\sft]+(\d+)?/);
+  if (match) {
+    const feet = parseInt(match[1], 10);
+    const inches = match[2] ? parseInt(match[2], 10) : 0;
+    if (feet >= 3 && feet <= 8 && inches >= 0 && inches < 12) {
+      return feetInchesToCm(feet, inches);
+    }
+  }
+
+  // Case 2: 5.11 or 5.9 (often typed as 5.11 for 5'11")
+  match = clean.match(/^(\d+)\.(\d+)$/);
+  if (match) {
+    const feet = parseInt(match[1], 10);
+    const inches = parseInt(match[2], 10);
+    if (feet >= 3 && feet <= 8 && inches >= 0 && inches <= 11) {
+      return feetInchesToCm(feet, inches);
+    }
+  }
+
+  // Case 3: 5 11 or 5-11
+  match = clean.match(/^(\d+)[-\s]+(\d+)$/);
+  if (match) {
+    const feet = parseInt(match[1], 10);
+    const inches = parseInt(match[2], 10);
+    if (feet >= 3 && feet <= 8 && inches >= 0 && inches <= 11) {
+      return feetInchesToCm(feet, inches);
+    }
+  }
+
+  // Case 4: Single number: either feet ("5", "6") or accidental cm ("180") or total inches ("71")
+  match = clean.match(/^(\d+)\s*(ft|')?$/);
+  if (match) {
+    const val = parseInt(match[1], 10);
+    if (val >= 3 && val <= 8) {
+      return feetInchesToCm(val, 0);
+    }
+    if (val >= 100 && val <= 250) {
+      return val;
+    }
+    if (val >= 36 && val <= 96) {
+      return Math.round(val * 2.54);
+    }
+  }
+
+  return null;
+}
+
 interface OnboardingBodyMetricsStepProps {
   age: number;
   setAge: (val: number | ((prev: number) => number)) => void;
@@ -28,6 +99,7 @@ export const OnboardingBodyMetricsStep: React.FC<OnboardingBodyMetricsStepProps>
   direction,
 }) => {
   const [showFormulaExplanation, setShowFormulaExplanation] = useState(false);
+  const [heightUnit, setHeightUnit] = useState<'cm' | 'ft'>('cm');
 
   return (
     <motion.div
@@ -73,11 +145,70 @@ export const OnboardingBodyMetricsStep: React.FC<OnboardingBodyMetricsStepProps>
 
         <OnboardingStepper
           label="Height"
-          sublabel="Standing height (cm)"
+          headerAccessory={
+            <div className="inline-flex items-center p-0.5 rounded-lg bg-[#0E1513] border border-zinc-800 text-[11px] font-medium ml-1">
+              <button
+                type="button"
+                onClick={() => setHeightUnit('cm')}
+                className={`px-2 py-0.5 rounded-md transition-all ${
+                  heightUnit === 'cm'
+                    ? 'bg-emerald-500 text-black font-semibold shadow-xs'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                cm
+              </button>
+              <button
+                type="button"
+                onClick={() => setHeightUnit('ft')}
+                className={`px-2 py-0.5 rounded-md transition-all ${
+                  heightUnit === 'ft'
+                    ? 'bg-emerald-500 text-black font-semibold shadow-xs'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                ft
+              </button>
+            </div>
+          }
+          sublabel={heightUnit === 'cm' ? 'Standing height (cm)' : 'Standing height (feet & inches)'}
           value={heightCm}
-          min={100}
-          max={250}
+          min={heightUnit === 'cm' ? 100 : 91}
+          max={heightUnit === 'cm' ? 250 : 244}
+          unit={heightUnit === 'cm' ? 'cm' : undefined}
+          displayValue={heightUnit === 'ft' ? cmToFeetInches(heightCm).text : undefined}
+          secondaryText={
+            heightUnit === 'cm'
+              ? `≈ ${cmToFeetInches(heightCm).text}`
+              : `≈ ${heightCm} cm`
+          }
           onChange={(val) => setHeightCm(val)}
+          onStepDecrease={
+            heightUnit === 'ft'
+              ? () => {
+                  const inches = Math.round(heightCm / 2.54);
+                  setHeightCm(Math.max(91, Math.round((inches - 1) * 2.54)));
+                }
+              : undefined
+          }
+          onStepIncrease={
+            heightUnit === 'ft'
+              ? () => {
+                  const inches = Math.round(heightCm / 2.54);
+                  setHeightCm(Math.min(244, Math.round((inches + 1) * 2.54)));
+                }
+              : undefined
+          }
+          isMinusDisabled={heightUnit === 'ft' ? Math.round(heightCm / 2.54) <= 36 : heightCm <= 100}
+          isPlusDisabled={heightUnit === 'ft' ? Math.round(heightCm / 2.54) >= 96 : heightCm >= 250}
+          onManualTextSubmit={
+            heightUnit === 'ft'
+              ? (text) => {
+                  const cm = parseFeetInchesInput(text);
+                  if (cm) setHeightCm(cm);
+                }
+              : undefined
+          }
         />
 
         <OnboardingStepper
@@ -86,6 +217,8 @@ export const OnboardingBodyMetricsStep: React.FC<OnboardingBodyMetricsStepProps>
           value={weightKg}
           min={30}
           max={250}
+          step={0.5}
+          unit="kg"
           onChange={(val) => setWeightKg(val)}
         />
       </div>

@@ -182,7 +182,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
         <div className="w-full flex-1 min-h-[260px] pt-1">
           <ChartContainer
             config={chartConfig}
-            className="w-full h-[260px] sm:h-[280px] aspect-auto [&_.recharts-bar-rectangle]:transition-all [&_.recharts-bar-rectangle]:duration-500 [&_.recharts-bar-rectangle]:ease-in-out"
+            className="w-full h-[260px] sm:h-[280px] aspect-auto [&_.recharts-tooltip-wrapper]:!z-50 [&_.recharts-bar-rectangle]:transition-all [&_.recharts-bar-rectangle]:duration-500 [&_.recharts-bar-rectangle]:ease-in-out"
           >
             <BarChart
               data={chartData}
@@ -210,16 +210,20 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 tickFormatter={(val) => `${val}`}
               />
               <ChartTooltip
-                cursor={false}
+                cursor={{
+                  className: 'fill-black/[0.05] dark:fill-white/[0.08]',
+                  radius: 8,
+                  fill: 'rgba(255, 255, 255, 0.08)',
+                }}
                 content={
                   <ChartTooltipContent
                     indicator="dot"
-                    className="bg-card/95 border-border shadow-xl backdrop-blur-md"
+                    className="bg-white dark:bg-[#101716] border-border shadow-2xl"
                     formatter={(val, name) => {
                       const label = chartConfig[name as keyof typeof chartConfig]?.label || name;
                       return (
                         <div className="flex items-center justify-between gap-3 w-full">
-                          <span className="text-muted-foreground text-xs">{label}:</span>
+                          <span className="text-slate-600 dark:text-slate-300 text-xs font-medium">{label}:</span>
                           <span className="font-bold text-foreground font-mono text-xs">
                             {val} kcal
                           </span>
@@ -239,6 +243,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
               <Bar
                 dataKey="lunch"
@@ -248,6 +253,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
               <Bar
                 dataKey="dinner"
@@ -257,6 +263,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
               <Bar
                 dataKey="snack"
@@ -267,6 +274,7 @@ export const MealDistributionCard: React.FC<MealDistributionCardProps> = ({
                 isAnimationActive={true}
                 animationDuration={600}
                 animationEasing="ease-in-out"
+                activeBar={{ fillOpacity: 1, filter: 'brightness(1.15)' }}
               />
             </BarChart>
           </ChartContainer>

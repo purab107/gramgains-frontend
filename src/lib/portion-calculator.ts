@@ -612,6 +612,63 @@ export function formatPortionString(qty: number, unit?: string): string {
 }
 
 /**
+ * Resolves the display quantity for a meal log item.
+ * If displayQuantity is present and > 0, returns it.
+ * Otherwise, derives it from weightGrams and matching food serving or default serving weight.
+ */
+export function resolveMealLogDisplayQuantity(item: {
+  displayQuantity?: number | null;
+  weightGrams?: number;
+  unitLabel?: string | null;
+  displayUnit?: string | null;
+  servings?: number;
+  food?: {
+    servingUnit?: string;
+    servingWeight?: number;
+    servings?: Array<{
+      unitLabel?: string;
+      weightGrams?: number;
+    }>;
+  } | null;
+}): number {
+  if (typeof item.displayQuantity === 'number' && item.displayQuantity > 0) {
+    return item.displayQuantity;
+  }
+
+  const rawUnit = (item.displayUnit || item.unitLabel || '').trim();
+  const cleanUnit = parseServingUnitLabel(rawUnit).unit.toLowerCase();
+
+  if (!cleanUnit || cleanUnit === 'g' || cleanUnit === 'grams' || cleanUnit === 'gram') {
+    return Math.round(item.weightGrams || 100);
+  }
+
+  // Check food servings for a matching unit
+  const servings = item.food?.servings || [];
+  const matchedServing = servings.find((s) => {
+    const sUnit = (s.unitLabel || '').trim().toLowerCase();
+    return sUnit === cleanUnit || parseServingUnitLabel(sUnit).unit.toLowerCase() === cleanUnit;
+  });
+
+  if (matchedServing && matchedServing.weightGrams && matchedServing.weightGrams > 0 && item.weightGrams) {
+    const calculated = item.weightGrams / matchedServing.weightGrams;
+    return Math.round(calculated * 10) / 10;
+  }
+
+  // Fallback to food.servingWeight if food.servingUnit matches
+  if (
+    item.food?.servingWeight &&
+    item.food.servingWeight > 0 &&
+    item.weightGrams &&
+    parseServingUnitLabel(item.food.servingUnit || '').unit.toLowerCase() === cleanUnit
+  ) {
+    const calculated = item.weightGrams / item.food.servingWeight;
+    return Math.round(calculated * 10) / 10;
+  }
+
+  return typeof item.servings === 'number' && item.servings > 0 ? item.servings : 1;
+}
+
+/**
  * Creates API payload for logging food, enforcing that the logged mass
  * strictly originates from canonicalWeightGrams rather than displayQuantity * unitWeight.
  */
